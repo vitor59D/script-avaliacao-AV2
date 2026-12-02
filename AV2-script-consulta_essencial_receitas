@@ -380,3 +380,23 @@ ORDER BY
        mercado_parceiro.nome_fantasia ASC
 LIMIT 4;
 
+
+
+SELECT
+       pedido.id_pedido,
+       usuario.nome,
+       mercado_parceiro.nome_fantasia,
+       pedido.valor_total
+FROM
+       pedido
+INNER join
+       usuario
+ON pedido.fk_usuario_cliente = usuario.id_usuario
+INNER join
+       mercado_parceiro
+ON pedido.fk_mercado_parceiro = mercado_parceiro.id_mercado_parceiro
+WHERE
+       pedido.status_pedido = 'ENTREGUE'
+ORDER BY
+       pedido.valor_total DESC;
+
